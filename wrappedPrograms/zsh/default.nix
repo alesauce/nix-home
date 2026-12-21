@@ -32,6 +32,40 @@
         ls = "eza --icons --classify --binary --header --long";
         man = "batman";
         ssh = "TERM=xterm-256color ssh";
+
+        ",g" = "git";
+        ",ga" = "git add";
+        ",gaa" = "git add -A";
+        ",gb" = "git branch";
+        ",gch" = "git checkout";
+        ",gcl" = "git clone";
+        ",gco" = "git commit";
+        ",gcom" = "git commit --message";
+        ",gcoa" = "git commit --amend";
+        ",gcoan" = "git commit --amend --no-edit";
+        ",gdf" = "git diff";
+        ",gdfs" = "git diff --staged";
+        ",gl" = "git log --decorate --pretty=format:'%C(auto)%h %C(green)(%as)%C(reset)%C(blue) %<(20,trunc) %an%C(reset) %s%C(auto)%d'";
+        ",gm" = "git merge";
+        ",gma" = "git merge --abort";
+        ",gmc" = "git merge --continue";
+        ",gms" = "git merge --squash";
+        ",gpl" = "git pull --rebase";
+        ",gps" = "git push";
+        ",grs" = "git restore";
+        ",grss" = "git restore --staged";
+        ",gs" = "git status";
+        ",gsw" = "git switch";
+        ",grb" = "git rebase";
+        ",grba" = "git rebase --abort";
+        ",grbc" = "git rebase --continue";
+
+        ",tk" = "tmux kill-session";
+        ",tka" = "tmux kill-server";
+        ",tkt" = "tmux kill-session -t";
+        ",tls" = "tmux ls";
+        ",tn" = "tmux new";
+        ",ta" = "tmux attach -t";
       };
 
       zshenv.content = ''

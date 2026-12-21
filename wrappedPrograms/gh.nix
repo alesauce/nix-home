@@ -13,11 +13,17 @@
 
     config = {
       package = lib.mkDefault pkgs.gh;
-      env.GH_CONFIG_DIR = dirOf config.constructFiles.configYml.path;
       constructFiles.configYml = {
         content = builtins.toJSON config.settings;
         relPath = "config.yml";
       };
+      runShell = [
+        ''
+          ghConfigDir="''${XDG_CONFIG_HOME:-$HOME/.config}/gh"
+          mkdir -p "$ghConfigDir"
+          cp -f ${lib.escapeShellArg config.constructFiles.configYml.path} "$ghConfigDir/config.yml"
+        ''
+      ];
     };
   };
 in {

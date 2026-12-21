@@ -50,6 +50,11 @@ in {
         stylix = {
           enable = true;
           autoEnable = true;
+          # home-manager.useGlobalPkgs shares one pkgs instance with the
+          # NixOS/Darwin stylix module, which already applies this overlay
+          # there — home-manager contributing its own nixpkgs.overlays here
+          # too conflicts with useGlobalPkgs.
+          overlays.enable = false;
           polarity = "dark";
           base16Scheme = base16SchemeFile;
           image = wallpaper;

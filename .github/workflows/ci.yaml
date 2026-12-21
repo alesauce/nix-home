@@ -205,6 +205,8 @@ jobs:
           determinate: false
       - name: nix-fast-build
         run: |
+          set -o pipefail
+
           declare -a args=(
             '--no-nom'
             '--skip-cached'

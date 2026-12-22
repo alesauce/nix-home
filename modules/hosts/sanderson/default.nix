@@ -51,7 +51,7 @@ in {
           # ladybird.enable = true;
         };
 
-        environment.systemPackages = [pkgs.discord];
+        environment.systemPackages = [pkgs.discord pkgs.brave];
 
         nix = {
           gc = {
